@@ -1,0 +1,14 @@
+<dialog id="guest" aria-labelledby="guestTitle">
+  <header><h2 id="guestTitle">客厅留言簿</h2><button id="refreshBook">刷新</button><button id="closeGuest" aria-label="关闭">×</button></header>
+  <form id="messageForm">
+    <div><input id="nickname" placeholder="昵称（可留空）" aria-label="昵称" autocomplete="off"><button type="button" id="randomName">随机昵称</button></div>
+    <textarea id="words" placeholder="哪一首歌让你想起了这里？" aria-label="留言" rows="3" required></textarea>
+    <div><small>发送后立即公开 · 请勿留链接或手机号</small><span id="length">0/200</span><button class="ink">留言</button></div>
+  </form>
+  <form id="manage" hidden>
+    <div><input type="password" id="password" aria-label="管理密码" autocomplete="current-password" placeholder="管理密码" required><button class="ink">进入管理</button></div>
+  </form>
+  <p id="bookStatus" role="status"></p>
+  <section id="messages" aria-label="全部留言"></section>
+  <button id="older" hidden>更早的留言</button>
+</dialog>

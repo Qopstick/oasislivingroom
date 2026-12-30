@@ -1,0 +1,1 @@
+{"name":"oasislivingroom","version":"1.0.0","private":true,"scripts":{"build":"node build.cjs"},"devDependencies":{"terser":"5.39.0"}}

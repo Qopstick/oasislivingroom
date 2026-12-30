@@ -1,0 +1,97 @@
+#clock {
+ position:absolute;z-index:3;left:50%;transform:translateX(-50%);
+ top:calc(var(--low) + env(safe-area-inset-top));display:flex;align-items:center;
+ gap:5px;height:42px;padding:0 4px;border:1px solid #fff5da52;
+ background:#211a12d8;border-radius:30px;
+ color:#fff3dd;opacity:0;pointer-events:none;
+ box-shadow:0 2px 15px #19110b1a
+}
+.ready #clock {opacity:1;pointer-events:auto}
+.ready.resting #clock:not(:hover):not(:focus-within){opacity:.67}
+.ready.reading #clock {opacity:0;pointer-events:none}
+#clock button {width:36px;height:36px}
+#clock svg {width:18px;height:18px}
+#time {font:italic 20px Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;width:60px}
+#switch .sunIcon,#switch.night .moon {display:none}
+#switch.night .sunIcon {display:block}
+#daybar {position:relative;height:40px;width:clamp(146px,17vw,305px)}
+.hours {position:absolute;left:9px;right:9px;top:calc(50% - 2px);height:4px;border-radius:8px;
+ background:linear-gradient(90deg,#545873,#71869e 20%,#eaa577 28%,#f9dfac 49%,#ffd78a 64%,#ce7657 77%,#535475 87%,#393a59)}
+.hours::before {content:"";position:absolute;inset:-5px 0;background:repeating-linear-gradient(to right,#fff5da9c 0 1px,transparent 1px 25%);mask-image:linear-gradient(black 0 23%,transparent 24% 76%,black 77%)}
+#hour {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;appearance:none;touch-action:none;cursor:ew-resize}
+#hour::-webkit-slider-thumb {appearance:none;width:18px;height:36px}
+#hour::-moz-range-thumb {width:18px;height:36px}
+.hours::after {content:"";position:absolute;left:var(--time);top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border:1px solid #fff6dc;border-radius:50%;background:#fff9e6;box-shadow:0 1px 5px #16100a,0 0 0 4px #ffffff1c}
+#daybar:focus-within .hours::after {outline:2px solid white;outline-offset:3px}
+#instructions {top:calc(var(--low) + 51px + env(safe-area-inset-top));font-size:11px}
+#tracklist {margin-top:18px;border-top:1px solid #7147245e}
+#tracklist summary {cursor:pointer;list-style:none;font:14px/1.5 'Microsoft Yahei',sans-serif;color:#7b4422;padding:12px 0 0}
+#tracklist summary::after {content:'+';float:right;font:20px Georgia}
+#tracklist[open] summary::after {content:'−'}
+#songs {margin:10px 0 0;padding:0;border:0}
+#songs li {padding:2px 0}
+#vinyl {font-size:12px;color:#835636;line-height:1.7}
+#story {scrollbar-gutter:stable}
+#story.albumPage .sleeve {align-items:start}
+#story.albumPage #artwork {position:sticky;top:18px}
+#jamb {position:absolute;pointer-events:none;inset:-25px -50px;overflow:hidden;will-change:transform}
+#jamb::before,#jamb::after {content:"";position:absolute;top:-10%;bottom:-10%;width:clamp(62px,7vw,144px);
+ background:linear-gradient(to right,#1e140e 12%,#251a13 35%,#79573b 46%,#543823 53%,#2b1c13 62%,#573d29 67%,#a27851 72%,#533724 77%,#2e1d14 88%,#25180e 97%,transparent);
+ filter:blur(7px);opacity:.87;box-shadow:0 0 22px #2f1a0e6e}
+#jamb::before {left:0}
+#jamb::after {right:0;scale:-1 1}
+.reading #jamb {opacity:.38}
+#world {isolation:isolate}
+#moonlight {inset:0;pointer-events:none;background:radial-gradient(ellipse 420px 390px at 760px 310px,rgba(54,98,151,calc(var(--night)*.13)),transparent 92%),linear-gradient(125deg,rgba(13,28,57,calc(var(--night)*.24)),rgba(22,49,98,calc(var(--night)*.09)) 60%,transparent 78%)}
+#moonlight::before,#moonlight::after {content:"";position:absolute;inset:0}
+#moonlight::before {background:radial-gradient(ellipse 510px 470px at 740px 300px,#90c4ed55,transparent 90%);opacity:var(--morning)}
+#moonlight::after {background:radial-gradient(ellipse 360px 310px at 748px 290px,#df7a3035,transparent 86%);opacity:var(--evening)}
+.shut #moonlight {opacity:.5}
+#fire {pointer-events:none}
+#far .sunShadow,#far .crt {}
+#world .album,#world .piece,#world .print {}
+
+#light {opacity:var(--beam,.27);transform:translateX(var(--shift,0px))}
+#weathered::before {opacity:calc(var(--warm)*var(--sunlight,1))}
+#weathered::after {opacity:calc(var(--dust)*var(--sunlight,1))}
+#air .particle {visibility:var(--dust-visibility,visible)} .shut .particle{display:none}
+#air {opacity:1}
+#fire {position:absolute;left:1443px;top:429px;width:111px;height:143px;opacity:var(--fire,0);mask-image:radial-gradient(ellipse 53% 60% at 50% 57%,black 54%,transparent 100%)}
+#hearth {position:absolute;left:1120px;top:305px;width:680px;height:447px;opacity:var(--fire,0);background:
+ radial-gradient(ellipse 156px 172px at 380px 216px,#ff74106b,transparent 85%),
+ radial-gradient(ellipse 292px 77px at 335px 328px,#ee74384f,transparent 78%),
+ radial-gradient(ellipse 100px 128px at 378px 211px,#ff6b2560,transparent 67%)}
+#far .sunShadow {opacity:calc(.65 * var(--sunlight,1))}
+#far .crt {opacity:calc(.36 + var(--fire,0)*.18)}
+#glass,#middle {will-change:transform}
+#front,#near,#glass,#middle {transform-origin:0 0}
+#world .stub,#world .plainSleeve {filter:var(--day-grade)}
+#world .fault {filter:var(--day-grade)}
+#world #hearth {pointer-events:none}
+#far .crt {filter:var(--day-grade)}
+#world .guitarCast {opacity:var(--sunlight)}
+#world .sunShadow {opacity:calc(.65 * var(--sunlight))}
+#world .cord {filter:var(--day-grade)}
+#world .fault {opacity:calc(1 - var(--night)*.55)}
+#world #hearth,#world #fire {z-index:1}
+#world #moonlight {z-index:1}
+body.reading #clock {visibility:hidden}
+#glass .hit {transform-origin:50% 50%}
+@media(max-width:900px){#clock{gap:2px}#daybar{width:145px}#time{font-size:18px;width:52px}#instructions{top:calc(var(--low) + 50px + env(safe-area-inset-top))}}
+@media(max-width:700px) and (orientation:portrait){
+ #clock {top:calc(65px + env(safe-area-inset-top));width:calc(100% - 28px);max-width:400px;gap:4px}
+ #daybar{flex:1}#clock button{width:40px;height:40px}
+ #instructions{top:calc(112px + env(safe-area-inset-top))}
+ #story.albumPage #artwork {position:static}
+ #jamb{inset:-25px -61px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #clock{top:calc(9px + env(safe-area-inset-top));height:38px}
+ #instructions{display:none}
+ #story.albumPage #artwork{position:static}
+}
+@media(max-width:650px) and (orientation:landscape){
+ #clock{left:43%;gap:0}#daybar{width:100px}#clock button{width:32px}
+}
+@media(prefers-reduced-motion:reduce){#jamb{display:none}}
+

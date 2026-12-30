@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#29271f">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Oasis · 窗外有光 1994–2025</title>
+<link rel="icon" href="data:,">
+<!--STYLE-->
+</head>
+<body>
+<main id="view" aria-label="曼彻斯特，West Didsbury 的客厅" aria-describedby="instructions" tabindex="0">
+  <div id="world">
+    <div id="far" class="plane"></div>
+    <div id="middle" class="plane"></div>
+    <div id="glass" class="plane"></div>
+    <div id="front" class="plane"></div>
+    <div id="near" class="plane"></div>
+    <div id="air" class="plane"></div>
+    <div id="light" class="plane"></div>
+    <div id="weathered" class="plane"></div>
+  </div>
+  <div id="jamb" aria-hidden="true"></div>
+  <div id="hint" aria-hidden="true"><span></span></div>
+</main>
+<div class="film" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="mark" aria-label="Oasis" role="img"></div>
+<div class="location" lang="en"><span>West Didsbury</span><strong>Manchester</strong></div>
+<div id="instructions">
+  <svg viewBox="0 0 34 16" aria-hidden="true"><path d="M7 3 2 8l5 5M27 3l5 5-5 5M2 8h30"/></svg>
+  <span>拖动环视</span><i></i><span class="mouse">滚轮缩放</span><span class="touch">双指缩放</span><i></i><span>点物件互动</span>
+</div>
+<section id="clock" aria-label="客厅里的时间">
+  <button id="play" aria-label="播放昼夜" title="播放昼夜"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+  <output id="time" for="hour">15:00</output>
+  <div id="daybar">
+    <div class="hours" aria-hidden="true"></div>
+    <input type="range" min="0" max="1439" step="1" value="900" id="hour" aria-label="一天中的时间">
+  </div>
+  <button id="switch" aria-label="切换到夜晚" title="切换到夜晚">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.4A9 9 0 0 1 9.6 3.5a9 9 0 1 0 10.9 10.9Z"/></svg>
+    <svg class="sunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+  </button>
+  <button id="weather" type="button" aria-pressed="false" aria-label="切换雨天" title="切换雨天">
+    <svg class="clearIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    <svg class="wetIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16a4.6 4.6 0 1 1 1.6-8.9A6 6 0 0 1 19 9a3.6 3.6 0 0 1 0 7z"/>
+    <path class="rainLines" d="m8 18-1 2m6-2-1 3m6-3-1 2"/></svg>
+    <span>晴天</span>
+  </button>
+</section>
+<div class="tools" role="group" aria-label="电话、环境音与视角">
+  <button id="callbacks" aria-label="来电簿" title="来电簿" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5c-.9.9-1 3.4.5 6.2a23 23 0 0 0 9.3 9.3c2.8 1.5 5.3 1.4 6.2.5l1.6-2a1 1 0 0 0-.2-1.5l-4.3-2.7a1 1 0 0 0-1.2.1l-1.6 1.4a16 16 0 0 1-5.6-5.6l1.4-1.6a1 1 0 0 0 .1-1.2L7 3.1a1 1 0 0 0-1.5-.2z"/></svg></button>
+  <button id="sounds" aria-expanded="false" aria-controls="mixer" aria-label="环境音" title="环境音"><svg viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 9v6"/></svg></button>
+  <button id="out" type="button" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="homeView" type="button" aria-label="还原初始视角" title="还原初始视角"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="2.3"/></svg></button>
+  <button id="in" type="button" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<aside id="mixer" hidden aria-label="环境音"><div>环境音<small>WEST DIDSBURY</small></div><button data-sound="hearth" aria-pressed="false">壁炉</button><button data-sound="rain" aria-pressed="false">雨声</button><button data-sound="vinyl" aria-pressed="false">唱机底噪</button></aside>
+<button id="incoming" hidden aria-label="接听来电"><span>来电</span><b>接听</b></button>
+<aside id="memory" hidden aria-label="消失的十六年">
+  <button id="memoryHint" aria-label="定位物件"></button><button id="leaveMemory" aria-label="离开此段故事">×</button>
+</aside>
+<dialog id="receiver" aria-labelledby="callTitle">
+  <div class="letter">
+    <button id="hangup" aria-label="挂断" autofocus>×</button>
+    <small id="callStamp"></small>
+    <div id="callYears" role="group" aria-label="按来电年份翻阅"></div>
+    <h2 id="callTitle"></h2>
+    <div id="callLines"></div>
+    <div class="callList"><button id="callPrev">上一通</button><span id="callCount"></span><button id="callLater">下一通</button></div>
+    <div class="callFoot"><a id="callSource" target="_blank" rel="noopener noreferrer">查阅史料 ↗</a><button id="callNext">继续</button></div>
+  </div>
+</dialog>
+<dialog id="tuner" aria-label="客厅电视">
+  <div class="cabinet">
+    <div class="tube">
+      <div id="programme">
+        <header><b id="channel"></b><span id="station"></span><time id="broadcastYear"></time></header>
+        <section><div><h2 id="headline"></h2><p id="report"></p></div><div id="broadcastArt"></div></section>
+        <footer><a id="broadcastSource" target="_blank" rel="noopener noreferrer">资料 ↗</a><div class="pages"><button id="prevPage" aria-label="上一页">‹</button><span id="folioNum"></span><button id="nextPage" aria-label="下一页">›</button></div></footer>
+      </div>
+      <canvas id="tuning"></canvas>
+    </div>
+    <div class="remote">
+      <button id="prevCH" aria-label="上一频道">‹</button>
+      <div id="presets"></div>
+      <button id="nextCH" aria-label="下一频道">›</button>
+    </div>
+    <div class="cabinetFoot"><button id="tvStory">电视的故事 ↗</button><button id="tvBack">回客厅</button><button id="tvOff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M7 5a9 9 0 1 0 10 0"/></svg>关机</button></div>
+  </div>
+</dialog>
+<dialog id="worktop" aria-label="整理物件">
+  <div class="letter"><button id="putBack" aria-label="放回去">×</button>
+    <small>WEST DIDSBURY</small><h2 id="workTitle"></h2>
+    <div id="detailView"></div><p id="workHint"></p>
+    <button id="workAction"></button>
+  </div>
+</dialog>
+<div id="signal" hidden><span role="status"></span><button id="readMore">读故事 ↗</button></div>
+<section id="timeline" aria-label="Oasis 年份">
+  <button type="button" id="chapter" aria-haspopup="dialog">
+    <span id="yearText">1994</span>
+    <span id="chapterName"></span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 16 12-12M5 4h11v11"/></svg>
+  </button>
+  <div id="transport">
+    <button id="yearPlay" type="button" title="播放年代" aria-label="播放年代">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8Z"/></svg>
+    </button>
+    <button id="yearRate" type="button" title="快进至 2 倍速" aria-label="快进至 2 倍速">1×</button>
+    <button id="hunt" title="封面寻迹" aria-label="封面寻迹" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zm-2 4h4m-4 5h4m-4 5h4M10 8h6m-6 4h4"/></svg><span>寻迹</span></button>
+  </div>
+  <div class="scrub">
+    <button class="skip" type="button" id="earlier" aria-label="上一个关键年份"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <div id="ruler">
+      <div class="rule" aria-hidden="true"><div id="marks"></div><div class="needle"></div></div>
+      <input id="year" type="range" min="1994" max="2025" step="1" value="1994" aria-label="选择年份">
+    </div>
+    <button class="skip" type="button" id="later" aria-label="下一个关键年份"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+  </div>
+</section>
+<aside id="slip" hidden aria-label="寻迹线索">
+  <button id="backBook" aria-label="翻开寻迹册"><span></span></button>
+  <div aria-live="polite"><strong></strong><p></p></div>
+  <button id="peek"></button>
+  <button id="leaveTrail" aria-label="收起寻迹线索">×</button>
+</aside>
+<dialog id="journal" aria-labelledby="jTitle">
+  <article id="folio">
+    <header><div><small>WEST DIDSBURY　 /　 1994</small><h2 id="jTitle">封面寻迹</h2></div>
+      <button id="shutBook" aria-label="合上寻迹册" autofocus>×</button></header>
+    <section id="sideA">
+      <p class="intro">选一条线索，回客厅找出首专封面里的物件。找齐六件，就能把打散的封面拼回来。</p>
+      <div id="clues"></div>
+      <div class="footnote"><span id="tally"></span><button id="sideBLink" class="paperBtn">拼回封面 ↗</button></div>
+      <button id="paperStory" class="jlink">读茶几上的笔记 ↗</button>
+    </section>
+    <section id="sideB" hidden>
+      <div id="squares" role="group" aria-label="九格封面"></div>
+      <div id="printCopy" hidden></div>
+      <div class="caption" role="status" id="puzzleText"></div>
+      <div id="puzzleKeys"><button id="toA" class="jlink">← 线索页</button>
+      <button id="compare" class="paperBtn">看原图</button><button id="newGame" class="jlink">重拼</button></div>
+    </section>
+  </article>
+</dialog>
+<dialog id="story" aria-labelledby="storyTitle" aria-describedby="narrative">
+  <article class="sleeve">
+    <div id="recordHeading" lang="en" aria-hidden="true"></div>
+    <button type="button" id="closeStory" aria-label="合上故事" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="artwork" id="artwork"></div>
+    <div class="notes">
+      <p id="imprint" lang="en"></p>
+      <h1 id="storyTitle"></h1>
+      <div id="narrative"></div>
+      <button type="button" id="stylus" aria-pressed="false"><i aria-hidden="true"></i><span>落下唱针</span><small>33⅓ · 唱片底噪</small></button>
+      <details id="tracklist"><summary></summary><ol id="songs" aria-label="CD 曲目与故事"></ol>
+        <div id="vinyl"></div>
+      </details>
+    </div>
+  </article>
+</dialog>
+<noscript>请在浏览器中启用 JavaScript 查看客厅。</noscript>
+<script>
+(() => {
+'use strict';
+const assetData = /*ASSETS*/;
+const get = id => document.getElementById(id);
+const view = get('view'), world = get('world');
+const W = 1953, H = 805;
+const images = {};
+const ready = Promise.all(Object.entries(assetData).map(async ([id, data]) => {
+  const el = new Image();
+  el.alt = '';
+  el.draggable = false;
+  el.src = data;
+  images[id] = el;
+  await el.decode();
+}));
+/*SCENE*/
+/*CONTROLS*/
+/*HISTORY*/
+ready.then(() => {
+  furnish();
+  interior.prepare();
+  const camera=lookAround();
+  initialiseHistory(camera);
+  setupRain(camera);
+  startClock(camera);
+  actions.attach(camera);
+  broadcast.attach(camera);
+  homecoming.attach(camera);
+  frames.resume();
+  frames.once(() => document.body.classList.add('ready'));
+}).catch(error => {
+  console.error(error);
+  view.textContent = '客厅载入失败，请用浏览器重新打开这个 HTML 文件。';
+  view.classList.add('error');
+});
+})();
+</script>
+</body>
+</html>

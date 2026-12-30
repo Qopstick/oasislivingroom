@@ -1,0 +1,138 @@
+#clock #weather {
+  border-radius:0 22px 22px 0;border-left:1px solid #f5e8c952;
+  width:79px;display:flex;justify-content:center;gap:6px;font-size:12px;
+  padding-right:3px;white-space:nowrap;
+}
+#weather[aria-pressed="false"] .wetIcon,#weather[aria-pressed="true"] .clearIcon {display:none}
+#weather .clearIcon {color:#ffdf9e}
+#weather[aria-pressed="true"] {background:#8bbdda32;color:#e0f4ff}
+#drops {display:none;position:absolute;top:114px;left:542px;width:467px;height:316px;pointer-events:none;opacity:calc(.96 - var(--night)*.54)}
+.rainy:not(.shut) #drops {display:block}
+#world.rainy::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 550px 400px at 757px 265px,rgba(173,211,233,calc(.21 - .14 * var(--night))),transparent),
+  linear-gradient(122deg,#18324725 8%,#34526c1e 52%,#0f263e14);
+}
+#world.shut.rainy::after {opacity:.44}
+#world.rainy #light {visibility:hidden}
+#timeline {gap:clamp(15px,2.6vw,46px)}
+#transport {display:flex;align-items:center;gap:2px;pointer-events:auto;margin-top:-10px}
+#yearPlay {border:1px solid #ffebbd94;background:#fff0cc16;width:37px;height:37px}
+#yearPlay svg {width:16px;height:16px}
+#yearRate {font:italic 18px Georgia,'Times New Roman',serif;min-width:40px;height:38px}
+#yearRate:hover,#yearPlay:hover {background-color:#fff4dc25}
+#story.albumPage {scrollbar-gutter:auto}
+#story .sleeve {position:relative}
+#story {scroll-padding-top:50px}
+#recordHeading {display:none}
+#story.albumPage #recordHeading {
+  display:block;position:sticky;top:0;z-index:2;grid-column:2;grid-row:1;min-width:0;
+  padding:0 52px 0 clamp(24px,2.3vw,40px);height:49px;margin:0 0 -49px;
+  color:#4c3625;background:#f4ebd8;border-bottom:1px solid #74422736;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;visibility:hidden;
+  font:italic 17px/49px Georgia,'Times New Roman',serif;
+}
+#story.albumPage.downPage #recordHeading {visibility:visible}
+#story.albumPage .sleeve {display:grid;grid-template-columns:42% minmax(0,1fr)}
+#story.albumPage .notes {grid-column:2;grid-row:1;min-width:0}
+#story.albumPage #artwork {grid-column:1;grid-row:1}
+#story #closeStory {position:sticky;top:6px;grid-column:1/-1;grid-row:1;justify-self:end;margin:6px 6px -44px 0;align-self:start}
+#story:not(.albumPage) .notes {grid-column:1;grid-row:1}
+#closeStory {background:#f5eddbee;box-shadow:0 0 0 1px #55371c18}
+#story #closeStory:hover {background:#eee1ca}
+#story .notes {padding-top:36px}
+#tracklist>summary {padding:14px 0 7px;font-weight:500}
+#songs {margin:4px 0 0}
+#songs li {display:block;padding:0}
+#songs li::before {display:none}
+#songs li,#vinyl {border-top:1px solid #74422729}
+#vinyl {margin:6px 0 0;padding-top:6px}
+.track {color:#362917;position:relative}
+#tracklist .track>summary {display:grid;grid-template-columns:24px 1fr 15px;align-items:baseline;gap:6px;padding:9px 0;line-height:1.25;color:#37281e}
+#tracklist .track>summary:hover,#tracklist .track[open]>summary {color:#9c491d}
+.track>summary i {font:italic 16px/1.27 Georgia,'Times New Roman',serif}
+.track>summary small {font:12px 'Courier New',monospace;color:#955328}
+#tracklist .track>summary::after {content:'+';font:17px Georgia;color:#874a21;align-self:center}
+#tracklist .track[open]>summary::after {content:'−'}
+#tracklist summary:focus-visible,.source:focus-visible {outline:2px solid #946238;outline-offset:1px}
+#tracklist summary::-webkit-details-marker {display:none}
+#tracklist .track p {margin:2px 0 10px;padding:0;font:14px/1.82 'Songti SC','Microsoft YaHei',sans-serif;color:#44382c;text-wrap:pretty}
+#tracklist .track p span {display:inline-block;font:11px/1.6 'Microsoft YaHei',sans-serif;color:#864722;border:1px solid #a575514f;padding:0 4px;margin-right:6px;vertical-align:1px}
+.references {display:flex;gap:6px 15px;flex-wrap:wrap;padding:0 0 14px}
+.source {display:inline-block;color:#7d492a;font:12px/1.65 'Microsoft YaHei',sans-serif;text-underline-offset:3px;text-decoration-color:#9c765ca6}
+.source::after {content:" ↗";font-size:10px}
+#tracklist .track {scroll-margin-top:5px}
+@media(max-width:1150px){
+ .location{display:none}
+ #timeline {gap:14px}
+ #chapter {width:225px}
+ .scrub {gap:9px}
+}
+@media(max-width:960px){
+ #clock #weather {width:67px;gap:4px}
+ #chapter {width:190px}
+ #timeline {gap:10px}
+ .tick[data-label="2015"]::after,.tick[data-label="2000"]::after {display:none}
+}
+@media(max-width:850px){
+ #story.albumPage #recordHeading {padding-left:20px;font-size:16px}
+ #story.albumPage .track > summary {min-height:42px}
+ #story.albumPage .track .references a {padding:4px 0}
+ #story.albumPage .sleeve {display:block}
+ #story #closeStory {float:right}
+ #story.albumPage #artwork {position:static}
+ #story .notes {padding-top:23px}
+ #story.albumPage .notes {padding-top:29px}
+ #story #imprint {padding-right:29px}
+ #tracklist {clear:both}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #timeline {display:grid;grid-template-rows:46px 50px;grid-template-columns:minmax(0,1fr) 80px;gap:0 6px}
+ #timeline #chapter {width:100%;justify-content:flex-start;gap:9px}
+ #yearText {font-size:30px}
+ #chapterName {min-width:0;max-width:calc(100% - 94px);font-size:15px}
+ #chapter[data-key=giants] #chapterName {font-size:12px}
+ #transport {margin:0;justify-content:flex-end}
+ .scrub {grid-column:1/-1;gap:7px}
+ #daybar {min-width:64px}
+ #clock #weather {width:69px;min-width:62px}
+ #clock {gap:2px}
+ #tracklist .track p {font-size:14px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #timeline {gap:8px}
+ #transport {gap:0}
+ #yearPlay {width:31px;height:31px}
+ #yearRate {min-width:34px;width:34px;font-size:16px}
+ #chapter {width:184px}
+ #clock {left:48%}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .tick[data-label="2020"]::after {display:none}
+ #clock {left:45%;gap:0}
+ #clock #weather {width:56px;gap:2px}
+ #clock #daybar {width:86px}
+ #timeline #chapter {width:172px;grid-template-columns:max-content minmax(0,1fr);gap:8px}
+ #timeline #chapter svg {display:none}
+ #timeline #yearText {font-size:26px}
+ #timeline .scrub {gap:1px}
+ #chapterName {font-size:12px}
+ #timeline #chapter #chapterName {font-size:12px}
+ #timeline #chapter[data-key=giants] #chapterName {font-size:11px}
+}
+@media(max-width:575px) and (orientation:landscape){
+ .tools button {width:29px}
+ #clock {left:44%}
+ #clock #daybar {width:60px}
+ #clock #weather {width:38px}
+ #clock #weather svg {display:none}
+ #timeline #chapter {width:78px}
+ #chapterName {display:none}
+}
+@media(max-width:360px) and (orientation:portrait){
+ #timeline #chapter svg {display:none}
+ #yearText {font-size:25px}
+ #chapterName {max-width:calc(100% - 62px);font-size:13px}
+ #clock #weather {width:56px}
+ #clock button {width:34px}
+}
